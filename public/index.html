@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cabinet Médical - Assistant</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <div class="chat-container">
+      <div class="chat-header">
+        <h1>🏥 Assistant Cabinet Médical</h1>
+        <p>Posez vos questions sur les horaires, services ou prenez rendez-vous</p>
+      </div>
+      
+      <div class="chat-messages" id="messages">
+        <div class="message assistant">
+          <p>Bonjour ! Je suis l'assistant du cabinet médical. Comment puis-je vous aider ?</p>
+        </div>
+      </div>
+      
+      <div class="chat-input">
+        <input type="text" id="userInput" placeholder="Écrivez votre message..." onkeypress="handleKeyPress(event)">
+        <button onclick="sendMessage()">Envoyer</button>
+      </div>
+    </div>
+
+    <div class="bookings-container">
+      <div class="bookings-header">
+        <h2>📅 Rendez-vous</h2>
+        <button onclick="loadBookings()">Rafraîchir</button>
+      </div>
+      <div class="bookings-list" id="bookingsList">
+        <p class="loading">Chargement...</p>
+      </div>
+    </div>
+  </div>
+  
+  <script src="/script.js"></script>
+</body>
+</html>
