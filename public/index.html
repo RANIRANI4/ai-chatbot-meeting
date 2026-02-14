@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Cabinet Médical - Assistant</title>
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -11,7 +11,7 @@
     <div class="chat-container">
       <div class="chat-header">
         <h1>🏥 Assistant Cabinet Médical</h1>
-        <p>Posez vos questions sur les horaires, services ou prenez rendez-vous</p>
+        <p>Prenez rendez-vous ou posez vos questions</p>
       </div>
       
       <div class="chat-messages" id="messages">
@@ -21,21 +21,26 @@
       </div>
       
       <div class="chat-input">
-        <input type="text" id="userInput" placeholder="Écrivez votre message..." onkeypress="handleKeyPress(event)">
+        <input type="text" id="userInput" placeholder="Votre message..." onkeypress="handleKeyPress(event)">
         <button onclick="sendMessage()">Envoyer</button>
       </div>
     </div>
 
-    <div class="bookings-container">
+    <div class="bookings-container" id="bookingsPanel">
       <div class="bookings-header">
         <h2>📅 Rendez-vous</h2>
-        <button onclick="loadBookings()">Rafraîchir</button>
+        <div>
+          <button onclick="loadBookings()">Rafraîchir</button>
+          <button class="close-bookings" onclick="toggleBookings()">Fermer</button>
+        </div>
       </div>
       <div class="bookings-list" id="bookingsList">
         <p class="loading">Chargement...</p>
       </div>
     </div>
   </div>
+
+  <button class="toggle-bookings" onclick="toggleBookings()">📅</button>
   
   <script src="/script.js"></script>
 </body>

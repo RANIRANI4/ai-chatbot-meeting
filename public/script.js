@@ -9,7 +9,6 @@ async function initThread() {
     threadId = data.threadId;
     console.log('Thread créé:', threadId);
     
-    // Charger les RDV au démarrage
     loadBookings();
   } catch (error) {
     console.error('Erreur création thread:', error);
@@ -44,7 +43,6 @@ async function sendMessage() {
     
     if (data.response) {
       addMessage(data.response, 'assistant');
-      // Rafraîchir les RDV après chaque message
       loadBookings();
     } else {
       addMessage('Désolé, une erreur est survenue.', 'assistant');
@@ -107,6 +105,11 @@ function formatDate(dateString) {
     month: 'long',
     day: 'numeric'
   });
+}
+
+function toggleBookings() {
+  const panel = document.getElementById('bookingsPanel');
+  panel.classList.toggle('active');
 }
 
 window.onload = initThread;
